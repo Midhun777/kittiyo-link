@@ -52,5 +52,23 @@
     <a class="enter" href="https://kittiyo.midmat4828.workers.dev/">Open Kittiyo <span class="arrow" aria-hidden="true">↗</span></a>
     <p class="credit">Made with ❤️ by <a href="https://midhun777.vercel.app/" target="_blank" rel="noopener noreferrer">Midhun</a></p>
   </main>
+  <script>
+    (() => {
+      const enterButton = document.querySelector('.enter');
+      if (!enterButton) return;
+
+      // Open Kittiyo automatically after 7 seconds.
+      const autoEnter = window.setTimeout(() => enterButton.click(), 7000);
+
+      // Any ordinary keyboard key opens Kittiyo immediately.
+      // Modifier-only presses and held-key repeats are ignored.
+      document.addEventListener('keydown', (event) => {
+        if (event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
+        event.preventDefault();
+        window.clearTimeout(autoEnter);
+        enterButton.click();
+      });
+    })();
+  </script>
 </body>
 </html>
