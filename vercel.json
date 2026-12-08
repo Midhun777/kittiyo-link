@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://kittiyo.midmat4828.workers.dev/:path*",
+      "permanent": false
+    }
+  ]
+}
