@@ -3,56 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10110f">
-  <meta name="description" content="Kittiyoo — move text between your phone and computer, simply.">
-  <title>Kittiyoo — Share it simply</title>
+  <meta name="theme-color" content="#FBF9F5">
+  <meta name="description" content="Kittiyoo — send it. get it.">
+  <title>kittiyoo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Special+Elite&display=swap" rel="stylesheet">
   <style>
-    :root{color-scheme:dark;--bg:#10110f;--panel:#171916;--text:#f3f3ed;--muted:#a4a89f;--accent:#c8f169;--line:#2a2e27}
+    :root{--paper:#FBF9F5;--ink:#222120;--muted:#6B6864;--accent:#2E5B88;--accent-hover:#1E4268}
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 38%,#20271a 0%,var(--bg) 58%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;flex-direction:column}
-    header{width:min(1120px,calc(100% - 48px));margin:0 auto;padding:30px 0;display:flex;align-items:center;justify-content:space-between}
-    .brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:750;letter-spacing:-.7px}
-    .mark{width:34px;height:34px;border-radius:11px;background:var(--accent);color:#18200c;display:grid;place-items:center;font-weight:900;font-size:18px}
-    .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 12px}
-    main{flex:1;display:grid;place-items:center;padding:60px 24px 100px;text-align:center}
-    .hero{max-width:720px}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #38432c;background:#1b2117;color:#d6e9b9;border-radius:999px;padding:8px 13px;font-size:12px;letter-spacing:.04em;margin-bottom:28px}
-    .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px #c8f16980}
-    h1{font-size:clamp(46px,8vw,82px);line-height:.98;letter-spacing:-.075em;margin:0 auto 24px;font-weight:760}
-    h1 span{color:var(--accent)}
-    .intro{max-width:510px;margin:0 auto;color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:1.7}
-    .actions{margin-top:38px}
-    .enter{display:inline-flex;align-items:center;justify-content:center;gap:13px;background:var(--accent);color:#17200d;text-decoration:none;font-weight:750;font-size:15px;padding:17px 24px;border-radius:14px;min-width:205px;transition:transform .2s,box-shadow .2s}
-    .enter:hover{transform:translateY(-2px);box-shadow:0 12px 34px #c8f16924}
-    .arrow{font-size:20px;line-height:1}
-    .hint{margin-top:15px;color:#777e70;font-size:12px}
-    .features{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:62px}
-    .feature{border:1px solid var(--line);background:#151713a8;color:#b9beb2;border-radius:12px;padding:11px 15px;font-size:12px}
-    footer{width:min(1120px,calc(100% - 48px));margin:0 auto;padding:22px 0 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:#777e70;font-size:12px}
-    @media(max-width:520px){header{width:calc(100% - 36px);padding:22px 0}.tag{font-size:10px}main{padding:48px 20px 72px}.features{margin-top:46px}footer{width:calc(100% - 36px);flex-direction:column;text-align:center}}
+    html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}
+    body{min-height:100vh;display:grid;place-items:center;padding:28px 20px;font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased;background-image:radial-gradient(#E8E2D5 .75px,transparent .75px);background-size:24px 24px}
+    main{width:min(100%,440px);text-align:center;display:flex;flex-direction:column;align-items:center}
+    .logo{font-size:clamp(48px,12vw,64px);font-weight:700;letter-spacing:-.075em;line-height:1;color:var(--ink);margin:0}
+    .tagline{font-family:'Special Elite',monospace;font-size:15px;color:var(--muted);margin:12px 0 38px}
+    .enter{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-width:190px;padding:15px 22px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-size:15px;font-weight:600;box-shadow:0 2px 0 var(--accent-hover);transition:background .18s,transform .18s,box-shadow .18s}
+    .enter:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 4px 0 var(--accent-hover)}
+    .enter:active{transform:translateY(0);box-shadow:0 1px 0 var(--accent-hover)}
+    .arrow{font-size:19px;line-height:1}
+    a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand"><div class="mark">k</div><span>kittiyoo</span></div>
-    <div class="tag">A tiny tool. A simpler workflow.</div>
-  </header>
   <main>
-    <section class="hero">
-      <div class="eyebrow"><span class="dot"></span> YOUR QUICK SHARING SPACE</div>
-      <h1>Move text.<br><span>Keep moving.</span></h1>
-      <p class="intro">A simple way to send text from your phone to your computer. No extra steps, no unnecessary clutter — just share and get back to what you were doing.</p>
-      <div class="actions">
-        <a class="enter" href="https://kittiyo.midmat4828.workers.dev/">Enter Kittiyoo <span class="arrow" aria-hidden="true">↗</span></a>
-        <div class="hint">Opens the Kittiyoo sharing app</div>
-      </div>
-      <div class="features" aria-label="Highlights">
-        <div class="feature">Fast text sharing</div>
-        <div class="feature">Phone to computer</div>
-        <div class="feature">Simple by design</div>
-      </div>
-    </section>
+    <h1 class="logo">kittiyoo</h1>
+    <p class="tagline">send it. get it.</p>
+    <a class="enter" href="https://kittiyo.midmat4828.workers.dev/">Enter Kittiyoo <span class="arrow" aria-hidden="true">↗</span></a>
   </main>
-  <footer><span>© Kittiyoo</span><span>Made to make sharing easier.</span></footer>
 </body>
 </html>
