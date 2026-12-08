@@ -26,6 +26,10 @@
     .enter:hover{background:var(--accent-dark);transform:translateY(-2px);box-shadow:0 5px 0 var(--accent-dark)}
     .enter:active{transform:translateY(0);box-shadow:0 1px 0 var(--accent-dark)}
     .arrow{font-size:20px;line-height:1}
+    .redirect{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:17px;color:#96918a;font-size:11px;letter-spacing:.02em}
+    .progress{width:64px;height:2px;overflow:hidden;border-radius:2px;background:#e7e2d8}
+    .progress span{display:block;width:100%;height:100%;background:var(--accent);transform-origin:left;animation:redirect-progress 1s linear forwards}
+    @keyframes redirect-progress{from{transform:scaleX(1)}to{transform:scaleX(0)}}
     .credit{margin:42px 0 0;font-size:12px;letter-spacing:.01em;color:#a19b91}
     .credit a{color:#777168;text-decoration:none;font-weight:600;text-underline-offset:3px}
     .credit a:hover{text-decoration:underline}
@@ -50,15 +54,24 @@
     <p class="headline">Send it. Get a code.</p>
     <p class="description">Temporary text, code &amp; link sharing between devices.</p>
     <a class="enter" href="https://kittiyo.midmat4828.workers.dev/">Open Kittiyo <span class="arrow" aria-hidden="true">↗</span></a>
+    <div class="redirect" role="status" aria-live="polite">
+      <span id="redirect-label">Redirecting in 1 second</span>
+      <span class="progress" aria-hidden="true"><span></span></span>
+    </div>
     <p class="credit">Made with ❤️ by <a href="https://midhun777.vercel.app/" target="_blank" rel="noopener noreferrer">Midhun</a></p>
   </main>
   <script>
     (() => {
       const enterButton = document.querySelector('.enter');
+      const redirectLabel = document.querySelector('#redirect-label');
+      const progress = document.querySelector('.progress');
       if (!enterButton) return;
 
-      // Open Kittiyo automatically after 3 seconds.
-      const autoEnter = window.setTimeout(() => enterButton.click(), 3000);
+      // Redirect automatically after 1 second.
+      const autoEnter = window.setTimeout(() => {
+        if (redirectLabel) redirectLabel.textContent = 'Opening Kittiyo…';
+        enterButton.click();
+      }, 1000);
 
       // Any ordinary keyboard key opens Kittiyo immediately.
       // Modifier-only presses and held-key repeats are ignored.
@@ -66,6 +79,8 @@
         if (event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
         event.preventDefault();
         window.clearTimeout(autoEnter);
+        if (redirectLabel) redirectLabel.textContent = 'Opening Kittiyo…';
+        if (progress) progress.hidden = true;
         enterButton.click();
       });
     })();
