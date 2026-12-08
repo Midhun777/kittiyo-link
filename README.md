@@ -1,9 +1,8 @@
-# Kittiyoo Link
+# Kittiyoo
 
-A short Vercel entry point for Kittiyoo.
+Minimal landing page for Kittiyoo.
 
-- Short URL: https://kittiyo.vercel.app
-- Original app: https://kittiyo.midmat4828.workers.dev
-- Hosting: Vercel redirects to the existing Cloudflare Workers app.
+- Live URL: https://kittiyo.vercel.app
+- App: https://kittiyo.midmat4828.workers.dev
 
-All paths and query strings are intended to be forwarded to the original app.
+The Enter Kittiyoo button opens the original app.
