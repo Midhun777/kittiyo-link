@@ -1,35 +1,52 @@
 <!doctype html>
-<html lang="ml">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FBF9F5">
-  <meta name="description" content="കിട്ടിയോ — അയക്കൂ. സ്വീകരിക്കൂ.">
-  <title>കിട്ടിയോ</title>
+  <meta name="description" content="കിട്ടിയോ — Send it. Get a code. Temporary text, code and link sharing between devices.">
+  <title>കിട്ടിയോ — Kittiyo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root{--paper:#FBF9F5;--ink:#222120;--muted:#6B6864;--accent:#2E5B88;--accent-hover:#1E4268}
+    :root{--paper:#fbf9f5;--ink:#242321;--muted:#77746f;--line:#e7e2d8;--accent:#2e5b88;--accent-dark:#1e4268}
     *{box-sizing:border-box}
     html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}
-    body{min-height:100vh;display:grid;place-items:center;padding:28px 20px;font-family:'Noto Sans Malayalam','DM Sans',sans-serif;-webkit-font-smoothing:antialiased;background-image:radial-gradient(#E8E2D5 .75px,transparent .75px);background-size:24px 24px}
-    main{width:min(100%,440px);text-align:center;display:flex;flex-direction:column;align-items:center}
-    .logo{font-family:'Noto Sans Malayalam',sans-serif;font-size:clamp(42px,11vw,56px);font-weight:700;letter-spacing:0;line-height:1.35;color:var(--ink);margin:0}
-    .tagline{font-size:16px;font-weight:500;color:var(--muted);margin:16px 0 38px}
-    .enter{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-width:190px;padding:15px 22px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-size:15px;font-weight:600;box-shadow:0 2px 0 var(--accent-hover);transition:background .18s,transform .18s,box-shadow .18s}
-    .enter:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 4px 0 var(--accent-hover)}
-    .enter:active{transform:translateY(0);box-shadow:0 1px 0 var(--accent-hover)}
-    .arrow{font-family:'DM Sans',sans-serif;font-size:19px;line-height:1}
-    a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+    body{min-height:100svh;display:grid;place-items:center;padding:28px 20px;font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased;background-image:radial-gradient(#e8e2d5 .75px,transparent .75px);background-size:24px 24px}
+    main{width:min(100%,560px);display:flex;flex-direction:column;align-items:center;text-align:center}
+    .brand{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:24px}
+    .mark{width:68px;height:68px;display:grid;place-items:center;border-radius:21px;background:#22211f;color:white;box-shadow:0 3px 8px #22211f18}
+    .mark svg{width:36px;height:36px}
+    h1{font-family:'Noto Sans Malayalam',sans-serif;font-size:clamp(38px,10vw,54px);font-weight:800;line-height:1.45;letter-spacing:0;margin:0;color:var(--ink)}
+    .tag{font-size:12px;font-weight:600;color:#858078;background:#eeeae0;border:1px solid #ded8cb;border-radius:9px;padding:5px 10px;white-space:nowrap}
+    .headline{font-size:clamp(21px,5vw,25px);font-weight:500;color:#66635e;margin:0 0 7px}
+    .description{max-width:440px;font-size:16px;line-height:1.6;color:#96918a;margin:0 0 34px}
+    .enter{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-width:210px;padding:15px 22px;border:1px solid #244c73;border-radius:14px;background:var(--accent);color:#fff;text-decoration:none;font-size:16px;font-weight:700;box-shadow:0 3px 0 var(--accent-dark);transition:transform .18s,background .18s,box-shadow .18s}
+    .enter:hover{background:var(--accent-dark);transform:translateY(-2px);box-shadow:0 5px 0 var(--accent-dark)}
+    .enter:active{transform:translateY(0);box-shadow:0 1px 0 var(--accent-dark)}
+    .arrow{font-size:20px;line-height:1}
+    a:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+    @media(max-width:380px){.brand{gap:11px}.mark{width:58px;height:58px;border-radius:18px}.tag{font-size:11px;padding:4px 7px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
   </style>
 </head>
 <body>
   <main>
-    <h1 class="logo">കിട്ടിയോ</h1>
-    <p class="tagline">അയക്കൂ. സ്വീകരിക്കൂ.</p>
-    <a class="enter" href="https://kittiyo.midmat4828.workers.dev/">കിട്ടിയോ തുറക്കൂ <span class="arrow" aria-hidden="true">↗</span></a>
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5.5" y="12" width="12" height="24" rx="2.5" stroke="white" stroke-width="3.5"/>
+          <rect x="30.5" y="12" width="12" height="24" rx="2.5" stroke="white" stroke-width="3.5"/>
+          <path d="M19 24h10m-4-4 4 4-4 4" stroke="#79B7E8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h1>കിട്ടിയോ</h1>
+      <span class="tag">Kittiyo?</span>
+    </div>
+    <p class="headline">Send it. Get a code.</p>
+    <p class="description">Temporary text, code &amp; link sharing between devices.</p>
+    <a class="enter" href="https://kittiyo.midmat4828.workers.dev/">Open Kittiyo <span class="arrow" aria-hidden="true">↗</span></a>
   </main>
 </body>
 </html>
